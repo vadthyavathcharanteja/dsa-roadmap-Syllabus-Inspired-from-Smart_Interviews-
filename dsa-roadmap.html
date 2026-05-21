@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: #1a1a2e; background: #fff; line-height: 1.6; }
+  .page { max-width: 900px; margin: 0 auto; padding: 48px 56px; }
+  :root {
+    --teal:   #0a7c6e; --teal-d: #065a50; --teal-l: #e6f5f3; --teal-m: #b2ddd8;
+    --gold:   #d4a017; --ink:    #1a1a2e; --muted:  #4a5568; --border: #cbd5e0; --row-alt:#f7fcfb;
+    --prob-bg: #f0faf8; --prob-border: #a8d8d2;
+  }
+  .title-block { text-align:center; border-top:4px solid var(--teal); border-bottom:4px solid var(--teal); padding:32px 0 28px; margin-bottom:40px; }
+  .title-block h1 { font-family:'Merriweather',serif; font-size:28px; font-weight:900; color:var(--teal-d); text-transform:uppercase; letter-spacing:1px; line-height:1.25; }
+  .title-block .sub { color:var(--teal); font-size:15px; font-weight:600; margin-top:8px; letter-spacing:0.3px; }
+  h2 { font-family:'Merriweather',serif; font-size:18px; font-weight:700; color:var(--teal-d); text-transform:uppercase; letter-spacing:0.8px; margin:44px 0 16px; padding-bottom:6px; border-bottom:2px solid var(--teal); }
+  h3 { color:var(--teal); font-size:14px; font-weight:700; margin:22px 0 8px; letter-spacing:0.2px; }
+  p { color:var(--muted); margin-bottom:10px; text-align:justify; }
+  ul { padding-left:18px; color:var(--muted); margin-bottom:8px; }
+  ul li { margin-bottom:3px; }
+  strong { color:var(--ink); }
+
+  /* Phase cards */
+  .phases-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+  .phase-card { border:1px solid var(--border); border-radius:8px; padding:18px 20px; background:#fff; }
+  .phase-card .phase-label { font-size:11px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .phase-card h3 { color:var(--ink); font-size:14px; font-weight:700; margin:0 0 10px; }
+  .phase-card ul li { font-size:13px; margin-bottom:4px; }
+
+  /* Table */
+  table { width:100%; border-collapse:collapse; margin:16px 0 24px; font-size:13px; }
+  thead tr { background:var(--teal); color:#fff; }
+  thead th { padding:10px 14px; text-align:left; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.6px; }
+  tbody tr { border-bottom:1px solid var(--border); }
+  tbody tr:nth-child(even) { background:var(--row-alt); }
+  tbody td { padding:9px 14px; color:var(--muted); vertical-align:top; }
+  tbody td:first-child { font-weight:600; color:var(--ink); }
+
+  /* Hour blocks */
+  .hour-block { margin-bottom:20px; }
+
+  /* Week / Day blocks */
+  .week-heading { font-family:'Merriweather',serif; font-size:14px; font-weight:700; color:var(--teal-d); text-transform:uppercase; letter-spacing:0.6px; background:var(--teal-l); border-left:4px solid var(--teal); padding:8px 14px; margin:28px 0 14px; }
+  .day-block { margin-bottom:24px; border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+  .day-block h3 { color:var(--teal); font-size:14px; margin:0 0 10px; }
+  .day-block > ul li { font-size:13px; margin-bottom:5px; }
+
+  /* Problems box */
+  .problems-box { background:var(--prob-bg); border:1px solid var(--prob-border); border-radius:6px; padding:10px 14px; margin-top:10px; }
+  .problems-box .prob-label { font-size:11px; font-weight:700; color:var(--teal-d); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:6px; }
+  .problems-box ol { padding-left:18px; margin:0; }
+  .problems-box ol li { font-size:12.5px; color:var(--muted); margin-bottom:3px; }
+  .problems-box ol li .lc { font-size:11px; font-weight:700; color:var(--teal); margin-left:4px; }
+
+  /* Day meta */
+  .day-meta { font-size:12px; color:var(--muted); margin-top:10px; border-top:1px dashed var(--border); padding-top:8px; display:flex; flex-wrap:wrap; gap:8px; }
+  .day-meta .tag { background:#f0f4f8; border:1px solid var(--border); border-radius:4px; padding:3px 8px; }
+  .day-meta .tag strong { font-size:11px; color:var(--teal-d); }
+
+  /* Outcomes */
+  .outcomes-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:16px 0 28px; }
+  .outcome-card { border:1px solid var(--border); border-radius:8px; padding:16px; background:#fff; }
+  .outcome-card h3 { font-size:13px; color:var(--teal); margin-bottom:8px; }
+  .outcome-card ul li { font-size:12.5px; }
+
+  /* Resources */
+  .resources-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0 28px; }
+  .resource-card { border:1px solid var(--border); border-radius:8px; padding:16px; }
+  .resource-card h3 { font-size:13px; color:var(--teal); margin-bottom:8px; }
+  .resource-card ul li { font-size:12.5px; }
+
+  /* Tips */
+  .tip { margin-bottom:18px; }
+  .tip h3 { color:var(--teal); margin-bottom:4px; font-size:14px; }
+
+  /* Conclusion */
+  .conclusion-banner { text-align:center; background:var(--teal-l); border:1px solid var(--teal-m); border-radius:8px; padding:24px 32px; margin-top:36px; }
+  .conclusion-banner .tagline { font-family:'Merriweather',serif; font-size:16px; font-weight:700; color:var(--teal-d); margin-top:14px; }
+
+  hr { border:none; border-top:1px solid var(--border); margin:36px 0; }
+
+  @media print {
+    body { font-size:12.5px; }
+    .page { padding:24px 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- TITLE -->
+<div class="title-block">
+  <h1>From Zero to DSA Master</h1>
+  <div class="sub">A Complete 4-Module Intensive Roadmap · Data Structures &amp; Algorithms</div>
+</div>
+
+<!-- INTRODUCTION -->
+<h2>Introduction</h2>
+<p>Welcome to your definitive guide to mastering Data Structures and Algorithms. This roadmap is built for beginners who feel intimidated by the depth of DSA—and for intermediate programmers who know theory but struggle under interview pressure. Instead of jumping between disconnected tutorials, you will follow a structured four-module curriculum that builds each concept on top of the last.</p>
+<p>Every day includes theory, implementation, and a curated list of famous problems from LeetCode, GFG, and Codeforces. These are the exact problems that appear in FAANG interviews and competitive programming contests. By the end you will not just know DSA—you will think in it.</p>
+
+<!-- PHASE-BASED ROADMAP -->
+<h2>Module-Based Learning Roadmap</h2>
+<div class="phases-grid">
+  <div class="phase-card">
+    <div class="phase-label">Module I · Weeks 1–3</div>
+    <h3>Basics, Complexity, Bit Manipulation &amp; Recursion</h3>
+    <ul>
+      <li><strong>Learn:</strong> Programming basics, Big-O, bitwise ops, recursion, backtracking</li>
+      <li><strong>Skills:</strong> Complexity analysis, binary arithmetic, recursive thinking, modular arithmetic</li>
+      <li><strong>Project:</strong> Recursive problem set + bit-manipulation toolkit</li>
+    </ul>
+  </div>
+  <div class="phase-card">
+    <div class="phase-label">Module II · Weeks 4–6</div>
+    <h3>Sorting, Searching, Hashing, Strings &amp; Mixed-Bag</h3>
+    <ul>
+      <li><strong>Learn:</strong> Sorting, binary search, hashing, string matching, prefix sums</li>
+      <li><strong>Skills:</strong> Two-pointer, sliding window, rolling hash, maps &amp; sets, prime sieves</li>
+      <li><strong>Project:</strong> Search engine component + frequency analytics tool</li>
+    </ul>
+  </div>
+  <div class="phase-card">
+    <div class="phase-label">Module III · Weeks 7–10</div>
+    <h3>Stacks, Queues, Linked Lists, Trees, Heaps &amp; Tries</h3>
+    <ul>
+      <li><strong>Learn:</strong> Linear data structures, linked lists, trees, BSTs, heaps, tries</li>
+      <li><strong>Skills:</strong> Amortized analysis, LRU cache, BFS/DFS on trees, priority queues, trie matching</li>
+      <li><strong>Project:</strong> In-memory DB with LRU eviction + autocomplete with Trie</li>
+    </ul>
+  </div>
+  <div class="phase-card">
+    <div class="phase-label">Module IV · Weeks 11–14</div>
+    <h3>Dynamic Programming &amp; Graph Theory</h3>
+    <ul>
+      <li><strong>Learn:</strong> DP fundamentals, Knapsack, matrix DP, graph traversals, shortest paths, MST</li>
+      <li><strong>Skills:</strong> Memoization vs tabulation, BFS/DFS, Dijkstra, Kruskal, Bipartite checking</li>
+      <li><strong>Project:</strong> Route planner (Dijkstra) + DP-based sequence optimizer</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TOPIC OVERVIEW TABLE -->
+<h2>Topic Overview by Module</h2>
+<table>
+  <thead><tr><th>Module</th><th>Core Topics</th><th>Key Algorithms</th><th>Difficulty</th></tr></thead>
+  <tbody>
+    <tr><td>I — Foundations</td><td>Basics, Complexity, Bit Manipulation, Recursion, Backtracking</td><td>Big-O, bitwise ops, modular arithmetic, recurrence relations</td><td>Beginner</td></tr>
+    <tr><td>II — Core Algorithms</td><td>Sorting, Searching, Hashing, Strings, Arrays, Mixed-Bag</td><td>Merge sort, binary search, Rabin-Karp, sliding window, Sieve</td><td>Beginner–Intermediate</td></tr>
+    <tr><td>III — Data Structures</td><td>Stacks, Queues, Linked Lists, Trees, Heaps, Tries</td><td>Tortoise &amp; Hare, LRU cache, heapify, BST ops, Trie insert/search</td><td>Intermediate</td></tr>
+    <tr><td>IV — Advanced</td><td>Dynamic Programming, Graph Theory</td><td>Knapsack, LIS, Dijkstra, Kruskal MST, topological sort, bipartite</td><td>Intermediate–Advanced</td></tr>
+  </tbody>
+</table>
+
+<!-- DAILY STRUCTURE -->
+<h2>Your Daily 3-Hour Structure</h2>
+<p>Every session follows a battle-tested structure. Consistency matters more than marathon sessions.</p>
+<div class="hour-block">
+  <h3>Hour 1: Concept Learning (Guided Input)</h3>
+  <ul>
+    <li>Watch a focused lecture (Abdul Bari, Striver, or MIT OCW) or read the chapter</li>
+    <li>Sketch data structures and algorithm flows on paper — never skip this</li>
+    <li>Write a one-page summary of the concept in your own words</li>
+  </ul>
+</div>
+<div class="hour-block">
+  <h3>Hour 2: Hands-On Coding (Guided Output)</h3>
+  <ul>
+    <li>Implement the data structure or algorithm from scratch — no copy-pasting</li>
+    <li>Code at least 2–3 of the day's listed problems (Easy → Medium → Hard)</li>
+    <li>Intentionally break your implementation to understand edge cases</li>
+  </ul>
+</div>
+<div class="hour-block">
+  <h3>Hour 3: Problem Solving &amp; Reflection</h3>
+  <ul>
+    <li>Attempt one unseen problem independently before checking any hints</li>
+    <li>Analyse time &amp; space complexity of every solution you write</li>
+    <li>Log what confused you — this becomes your revision guide</li>
+    <li>Revisit yesterday's problems; identify patterns and connections</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--                STUDY PLAN                     -->
+<!-- ══════════════════════════════════════════════ -->
+<h2>Your 14-Week Intensive Study Plan</h2>
+<p>Each day lists focus topics, sub-topics, and at least 4 famous problems (with platform tags). Solve them in order — Easy first, then Medium, then Hard. Re-attempt problems you could not solve after 24 hours.</p>
+
+<!-- ─── MODULE I ─── -->
+<div class="week-heading">Module I — Basics, Complexity Analysis, Bit Manipulation &amp; Recursion (Weeks 1–3)</div>
+
+<!-- WEEK 1 -->
+<h3>Week 1: Programming Foundations &amp; Complexity Analysis</h3>
+
+<div class="day-block">
+  <h3>Day 1 — 32 vs 64 Bit, Decimal–Binary Conversion &amp; Number Systems</h3>
+  <ul>
+    <li>Understand signed/unsigned integers, 2's complement representation</li>
+    <li>Practice decimal ↔ binary ↔ hex conversions by hand</li>
+    <li>Explore how integer overflow silently corrupts programs</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Number of 1 Bits — count set bits in an integer <span class="lc">LC #191 · Easy</span></li>
+      <li>Reverse Bits — reverse all 32 bits of an unsigned integer <span class="lc">LC #190 · Easy</span></li>
+      <li>Add Binary — add two binary strings and return binary sum <span class="lc">LC #67 · Easy</span></li>
+      <li>Convert a Number to Hexadecimal — without built-in library functions <span class="lc">LC #405 · Easy</span></li>
+      <li>Power of Four — determine if an integer is a power of four <span class="lc">LC #342 · Easy</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Binary &lt;→ Decimal &lt;→ Hex converter CLI</span>
+    <span class="tag"><strong>Outcome:</strong> Comfortable with number representations; detect overflow patterns</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Data Types, Range of Values &amp; Types of Operators</h3>
+  <ul>
+    <li>Ranges: int (±2³¹), long, float precision, char vs byte</li>
+    <li>Arithmetic, relational, logical, assignment, ternary operators</li>
+    <li>Integer overflow in reverse/palindrome problems</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Reverse Integer — reverse digits; detect 32-bit overflow <span class="lc">LC #7 · Medium</span></li>
+      <li>Palindrome Number — without converting to string <span class="lc">LC #9 · Easy</span></li>
+      <li>Integer to Roman — map integers to Roman numeral rules <span class="lc">LC #12 · Medium</span></li>
+      <li>Multiply Strings — multiply two non-negative integers as strings <span class="lc">LC #43 · Medium</span></li>
+      <li>Valid Number — determine if a string is a valid number <span class="lc">LC #65 · Hard</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Safe arithmetic library handling overflow/underflow gracefully</span>
+    <span class="tag"><strong>Outcome:</strong> Know every data-type range; prevent overflow in contest code</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Big-O, Big-Θ, Big-Ω — Definitions &amp; Derivations</h3>
+  <ul>
+    <li>Formal definitions of O, Θ, Ω with proof examples</li>
+    <li>Deriving complexity for single loops, nested loops, recursion</li>
+    <li>Common complexity classes: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve (focus on comparing brute-force vs optimal)</div>
+    <ol>
+      <li>Two Sum — O(n²) brute force → O(n) hash map; analyse both <span class="lc">LC #1 · Easy</span></li>
+      <li>Contains Duplicate — compare sort O(n log n) vs hash O(n) <span class="lc">LC #217 · Easy</span></li>
+      <li>Find All Numbers Disappeared in Array — O(n) time O(1) space <span class="lc">LC #448 · Easy</span></li>
+      <li>Best Time to Buy and Sell Stock — identify O(n) one-pass solution <span class="lc">LC #121 · Easy</span></li>
+      <li>Running Sum of 1D Array — prefix sum in O(n) <span class="lc">LC #1480 · Easy</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Complexity analyser: given a code snippet, classify its Big-O</span>
+    <span class="tag"><strong>Outcome:</strong> Derive complexity for any loop/recursive structure in under 2 minutes</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Time vs Space Trade-offs &amp; Importance of Constraints</h3>
+  <ul>
+    <li>When to sacrifice memory for speed and vice versa</li>
+    <li>Reading contest constraints to pick the right algorithm tier</li>
+    <li>n ≤ 10⁶ → O(n log n) max; n ≤ 10³ → O(n²) ok; n ≤ 20 → O(2ⁿ) ok</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Majority Element — Moore's Voting (O(1) space) vs hash map (O(n) space) <span class="lc">LC #169 · Easy</span></li>
+      <li>Move Zeroes — in-place O(1) space <span class="lc">LC #283 · Easy</span></li>
+      <li>Product of Array Except Self — O(n) without division <span class="lc">LC #238 · Medium</span></li>
+      <li>Rotate Array — three approaches: O(n) space, reverse trick O(1) space <span class="lc">LC #189 · Medium</span></li>
+      <li>Find the Duplicate Number — Floyd's cycle (O(1) space) vs hash set <span class="lc">LC #287 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Read constraints and immediately know which complexity class to target</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Mixed Complexity Practice &amp; Optimisation</h3>
+  <ul>
+    <li>Analyse 10 code snippets end-to-end; optimise brute-force solutions</li>
+    <li>Practice writing O(n) solutions where O(n²) is the obvious approach</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Search Insert Position — binary search O(log n) <span class="lc">LC #35 · Easy</span></li>
+      <li>Missing Number — XOR trick O(n) O(1) space <span class="lc">LC #268 · Easy</span></li>
+      <li>Pascal's Triangle — O(n²) time O(n²) space; can you reduce? <span class="lc">LC #118 · Easy</span></li>
+      <li>Intersection of Two Arrays II — sort + two-pointer vs hash map <span class="lc">LC #350 · Easy</span></li>
+      <li>Maximum Subarray — Kadane's O(n) (preview DP) <span class="lc">LC #53 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Weekend:</strong> Re-attempt all Day 1–5 problems without notes; write complexity for each</span>
+  </div>
+</div>
+
+<!-- WEEK 2 -->
+<h3>Week 2: Bit Manipulation &amp; Modular Arithmetic</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Bitwise AND, OR, XOR, NOT, Shifts — Intuition &amp; Truth Tables</h3>
+  <ul>
+    <li>Truth tables for AND, OR, XOR, NOT; left/right shift effects</li>
+    <li>Key identities: a XOR a = 0, a XOR 0 = a, a AND (a-1) clears lowest bit</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Single Number — XOR cancellation; find the one non-duplicate <span class="lc">LC #136 · Easy</span></li>
+      <li>Power of Two — check using n &amp; (n-1) == 0 <span class="lc">LC #231 · Easy</span></li>
+      <li>XOR Operation in an Array — compute XOR of arithmetic sequence <span class="lc">LC #1486 · Easy</span></li>
+      <li>Find the Difference — XOR added character in two strings <span class="lc">LC #389 · Easy</span></li>
+      <li>Decode XOR'd Array — reverse-engineer original array from XOR-encoded <span class="lc">LC #1720 · Easy</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Apply XOR cancellation and bit-shift tricks instinctively</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Bit-Masking: Set / Clear / Toggle / Check &amp; Count Set Bits</h3>
+  <ul>
+    <li>Set bit k: n | (1&lt;&lt;k) · Clear: n &amp; ~(1&lt;&lt;k) · Toggle: n ^ (1&lt;&lt;k) · Check: (n&gt;&gt;k)&amp;1</li>
+    <li>Brian Kernighan's algorithm to count set bits in O(set bits)</li>
+    <li>Lookup-table and built-in __builtin_popcount</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Counting Bits — count set bits for 0…n; O(n) DP with bit trick <span class="lc">LC #338 · Easy</span></li>
+      <li>Hamming Distance — number of differing bits between two integers <span class="lc">LC #461 · Easy</span></li>
+      <li>Total Hamming Distance — sum over all pairs; O(32n) trick <span class="lc">LC #477 · Medium</span></li>
+      <li>Sum of Two Integers — add without + using bit ops <span class="lc">LC #371 · Medium</span></li>
+      <li>Bitwise AND of Numbers Range — find AND of all numbers in [left, right] <span class="lc">LC #201 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Bit-manipulation utility library (set, clear, toggle, count, parity)</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Classic Bit Problems: Subsets, XOR Tricks, Power</h3>
+  <ul>
+    <li>Enumerate all 2ⁿ subsets using bitmask from 0 to (1&lt;&lt;n)-1</li>
+    <li>Isolate lowest set bit: n &amp; (-n); clear it: n &amp; (n-1)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Subsets — generate all subsets using bitmask enumeration <span class="lc">LC #78 · Medium</span></li>
+      <li>Single Number II — every element appears 3× except one; use 32-bit count <span class="lc">LC #137 · Medium</span></li>
+      <li>Single Number III — two unique elements; split by differing bit <span class="lc">LC #260 · Medium</span></li>
+      <li>Maximum XOR of Two Numbers in an Array — trie / linear basis approach <span class="lc">LC #421 · Medium</span></li>
+      <li>Divide Two Integers — divide using only bit shifts; handle overflow <span class="lc">LC #29 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Enumerate subsets in O(2ⁿ); solve all standard XOR isolation problems</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Modular Arithmetic: Properties, Modular Inverse, Fast Exponentiation</h3>
+  <ul>
+    <li>(a+b)%m, (a×b)%m identities; why (a/b)%m ≠ (a%m)/(b%m)</li>
+    <li>Modular inverse via Fermat's little theorem: a^(m-2) mod m (m prime)</li>
+    <li>Binary exponentiation (fast power) in O(log n)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Pow(x, n) — implement fast exponentiation; handle negative n <span class="lc">LC #50 · Medium</span></li>
+      <li>Super Pow — compute a^b mod 1337; b is a huge array <span class="lc">LC #372 · Medium</span></li>
+      <li>Factorial Trailing Zeroes — count factors of 5 using mod <span class="lc">LC #172 · Medium</span></li>
+      <li>Count Vowel Substrings of a String — combinatorics with modular counting <span class="lc">LC #2062 · Easy</span></li>
+      <li>Compute nCr % p — use Pascal's triangle or Fermat + fast exp <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Implement fast exponentiation and modular inverse; apply in combinatorics</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Combined Bit + Modular Practice</h3>
+  <ul>
+    <li>Problems combining bit masks with modular counting</li>
+    <li>XOR prefix arrays; range XOR queries</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>XOR Queries of a Subarray — prefix XOR for O(1) range queries <span class="lc">LC #1310 · Medium</span></li>
+      <li>Count Triplets That Can Form Two Arrays of Equal XOR <span class="lc">LC #1442 · Medium</span></li>
+      <li>Find XOR Sum of All Pairs Bitwise AND <span class="lc">LC #1835 · Hard</span></li>
+      <li>Minimum Number of Steps to Make Two Strings Anagram — mod counting <span class="lc">LC #1347 · Medium</span></li>
+      <li>Ugly Number II — product of primes, modular generation <span class="lc">LC #264 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Weekend:</strong> Solve 5 mixed bit problems from Codeforces Div. 2 A/B set</span>
+  </div>
+</div>
+
+<!-- WEEK 3 -->
+<h3>Week 3: Recursion &amp; Backtracking</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Thinking Recursively: Base Case, Recursive Case, Call Stack</h3>
+  <ul>
+    <li>The leap of faith: assume the sub-call works and build from it</li>
+    <li>Visualise the call stack for Fibonacci, factorial, reverse string</li>
+    <li>Tail recursion vs non-tail; stack overflow risks</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Fibonacci Number — implement all three: naive, memo, iterative <span class="lc">LC #509 · Easy</span></li>
+      <li>Reverse String — in-place recursion on char array <span class="lc">LC #344 · Easy</span></li>
+      <li>Power of Three — recursive divisibility check <span class="lc">LC #326 · Easy</span></li>
+      <li>Merge Two Sorted Lists — elegant recursive merge <span class="lc">LC #21 · Easy</span></li>
+      <li>K-th Symbol in Grammar — recursive row construction <span class="lc">LC #779 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Write clean recursive solutions with correct base and recursive cases</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Recurrence Relations: Solve T(n) for Merge Sort, Binary Search, Fibonacci</h3>
+  <ul>
+    <li>Substitution method, recursion tree method, Master's theorem</li>
+    <li>T(n) = 2T(n/2) + O(n) → O(n log n); T(n) = T(n/2) + O(1) → O(log n)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Climbing Stairs — T(n) = T(n-1) + T(n-2); memoize it <span class="lc">LC #70 · Easy</span></li>
+      <li>Count and Say — generate sequence by recursive description <span class="lc">LC #38 · Medium</span></li>
+      <li>Unique Binary Search Trees — Catalan number recurrence <span class="lc">LC #96 · Medium</span></li>
+      <li>Different Ways to Add Parentheses — divide-and-conquer recurrence <span class="lc">LC #241 · Medium</span></li>
+      <li>Pow(x, n) — T(n) = T(n/2) + O(1) → O(log n) <span class="lc">LC #50 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Classic Recursive Problems: Tower of Hanoi, Flatten, Generate</h3>
+  <ul>
+    <li>Tower of Hanoi — 2ⁿ-1 moves, recursive proof</li>
+    <li>Print all permutations, generate balanced parentheses</li>
+    <li>Flatten nested structures recursively</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Generate Parentheses — backtrack with open/close counters <span class="lc">LC #22 · Medium</span></li>
+      <li>Letter Combinations of a Phone Number — recursive digit mapping <span class="lc">LC #17 · Medium</span></li>
+      <li>Permutations — generate all orderings of distinct integers <span class="lc">LC #46 · Medium</span></li>
+      <li>Flatten Nested List Iterator — recursive unwrapping of nested lists <span class="lc">LC #341 · Medium</span></li>
+      <li>Tower of Hanoi — implement and count moves for n disks <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Outcome:</strong> Generate all combinatorial structures recursively with clean code</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Backtracking: N-Queens, Sudoku Solver, Subsets &amp; Combinations</h3>
+  <ul>
+    <li>Backtracking = recursion + pruning; when to cut the search tree</li>
+    <li>State, choice, constraint pattern for every backtracking problem</li>
+    <li>Visualise the decision tree and where pruning happens</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>N-Queens — place N queens; prune by column and diagonal checks <span class="lc">LC #51 · Hard</span></li>
+      <li>Sudoku Solver — fill empty cells with constraint propagation backtracking <span class="lc">LC #37 · Hard</span></li>
+      <li>Combination Sum — combinations that sum to target; allow reuse <span class="lc">LC #39 · Medium</span></li>
+      <li>Subsets II — power set with duplicates; sort + skip duplicates <span class="lc">LC #90 · Medium</span></li>
+      <li>Rat in a Maze — find all paths in a grid using backtracking <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Revision: Unseen Recursion + Backtracking Problems</h3>
+  <ul>
+    <li>Attempt problems cold — no hints for first 25 minutes</li>
+    <li>Draw the recursion tree before writing any code</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Word Search — DFS backtracking on 2D grid to find a word <span class="lc">LC #79 · Medium</span></li>
+      <li>Palindrome Partitioning — partition string so every part is a palindrome <span class="lc">LC #131 · Medium</span></li>
+      <li>Expression Add Operators — insert +, -, * between digits for target <span class="lc">LC #282 · Hard</span></li>
+      <li>The Knight's Tour — visit every square exactly once on a chessboard <span class="lc">GFG Classic</span></li>
+      <li>M-Coloring Problem — colour a graph with at most M colours <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Weekend:</strong> Module I full revision — 10 mixed problems timed at 20 min each</span>
+  </div>
+</div>
+
+<!-- ─── MODULE II ─── -->
+<div class="week-heading">Module II — Sorting, Searching, Hashing, Strings &amp; Mixed-Bag (Weeks 4–6)</div>
+
+<h3>Week 4: Sorting &amp; Searching</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Standard Sorting Algorithms: Bubble, Merge, Quick, Heap Sort</h3>
+  <ul>
+    <li>Implement all six standard sorts; understand stable vs unstable</li>
+    <li>Quick sort pivot strategies — Lomuto, Hoare, random pivot</li>
+    <li>Heap sort using in-place max-heap; O(n log n) worst case</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Sort Colors — Dutch National Flag; O(n) one-pass three-pointer <span class="lc">LC #75 · Medium</span></li>
+      <li>Merge Intervals — sort by start; merge overlapping intervals <span class="lc">LC #56 · Medium</span></li>
+      <li>Largest Number — custom comparator sort to form biggest number <span class="lc">LC #179 · Medium</span></li>
+      <li>Kth Largest Element in Array — quickselect O(n) average <span class="lc">LC #215 · Medium</span></li>
+      <li>Sort an Array — implement merge sort from scratch <span class="lc">LC #912 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Sorting algorithm visualiser showing step-by-step comparisons and swaps</span>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Applications of Count Sort, Inversion Count &amp; Radix Sort</h3>
+  <ul>
+    <li>Count sort: O(n+k) for small integer ranges; not comparison-based</li>
+    <li>Inversion count using modified merge sort; O(n log n)</li>
+    <li>Radix sort for large integer arrays; LSD vs MSD approaches</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Count of Smaller Numbers After Self — merge sort inversion count <span class="lc">LC #315 · Hard</span></li>
+      <li>Reverse Pairs — count pairs (i,j) where nums[i] &gt; 2×nums[j] <span class="lc">LC #493 · Hard</span></li>
+      <li>Sort Characters By Frequency — count sort by frequency <span class="lc">LC #451 · Medium</span></li>
+      <li>Maximum Gap — bucket sort / radix sort; find max gap after sort <span class="lc">LC #164 · Hard</span></li>
+      <li>Inversion Count in Array — number of pairs where a[i] &gt; a[j], i&lt;j <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Two-Pointer Technique &amp; Master's Theorem</h3>
+  <ul>
+    <li>Two-pointer on sorted arrays: opposite ends or same direction (slow/fast)</li>
+    <li>Master's Theorem: T(n)=aT(n/b)+f(n); three cases with examples</li>
+    <li>Apply two-pointer to remove duplicates, find pairs, partition arrays</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>3Sum — sort + two-pointer; O(n²) with deduplication <span class="lc">LC #15 · Medium</span></li>
+      <li>Container With Most Water — two-pointer, move smaller height inward <span class="lc">LC #11 · Medium</span></li>
+      <li>Trapping Rain Water — two-pointer maxLeft/maxRight approach <span class="lc">LC #42 · Hard</span></li>
+      <li>4Sum — extend 3Sum with an extra loop; O(n³) <span class="lc">LC #18 · Medium</span></li>
+      <li>Remove Duplicates from Sorted Array II — allow at most two duplicates <span class="lc">LC #80 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Binary Search: Linear vs Binary, Search on Answer</h3>
+  <ul>
+    <li>Template: lo=0, hi=n-1, mid=(lo+hi)/2; careful boundary conditions</li>
+    <li>Search on answer: when the answer space is monotone, binary search on it</li>
+    <li>Rotated arrays, bitonic arrays — modified binary search</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Search in Rotated Sorted Array — identify which half is sorted <span class="lc">LC #33 · Medium</span></li>
+      <li>Find Minimum in Rotated Sorted Array — O(log n) pivot finding <span class="lc">LC #153 · Medium</span></li>
+      <li>Search a 2D Matrix — treat matrix as flattened sorted array <span class="lc">LC #74 · Medium</span></li>
+      <li>Median of Two Sorted Arrays — binary search on partition; O(log(min(m,n))) <span class="lc">LC #4 · Hard</span></li>
+      <li>First and Last Position of Element — two binary searches for boundaries <span class="lc">LC #34 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Binary Search Applications: Lower/Upper Bound, Optimisation, Root</h3>
+  <ul>
+    <li>Lower bound (first ≥ x), upper bound (first &gt; x) using binary search</li>
+    <li>Optimisation: minimise maximum / maximise minimum via binary search on answer</li>
+    <li>Finding integer/fractional square root, cube root</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Koko Eating Bananas — minimise eating speed; binary search on answer <span class="lc">LC #875 · Medium</span></li>
+      <li>Capacity to Ship Packages Within D Days — binary search on capacity <span class="lc">LC #1011 · Medium</span></li>
+      <li>Find Peak Element — binary search O(log n); move to higher neighbour <span class="lc">LC #162 · Medium</span></li>
+      <li>Sqrt(x) — integer square root via binary search <span class="lc">LC #69 · Easy</span></li>
+      <li>Aggressive Cows (SPOJ) — maximise minimum distance; classic binary search on answer <span class="lc">SPOJ AGGRCOW</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Binary search visualiser + search-on-answer solver for custom problems</span>
+  </div>
+</div>
+
+<!-- WEEK 5 -->
+<h3>Week 5: Hashing &amp; Strings</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Why Hashing? Hashing Techniques</h3>
+  <ul>
+    <li>Division method, multiplication method, universal hashing</li>
+    <li>Load factor, rehashing; expected O(1) vs worst-case O(n)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Two Sum — canonical hash map usage; O(n) single pass <span class="lc">LC #1 · Easy</span></li>
+      <li>Group Anagrams — hash sorted string as key; group into buckets <span class="lc">LC #49 · Medium</span></li>
+      <li>Longest Consecutive Sequence — hash set + O(n) expansion <span class="lc">LC #128 · Medium</span></li>
+      <li>Top K Frequent Elements — hash map + heap / bucket sort <span class="lc">LC #347 · Medium</span></li>
+      <li>4Sum II — hash map of a+b sums; count c+d complements <span class="lc">LC #454 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Collision Resolution: Chaining vs Open Addressing &amp; Inbuilt Libraries</h3>
+  <ul>
+    <li>Separate chaining with linked lists; open addressing: linear, quadratic, double hashing</li>
+    <li>C++ unordered_map/set, Java HashMap/HashSet, Python dict/set internals</li>
+    <li>When to use ordered (map/TreeMap) vs unordered for time complexity</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Design HashMap — implement put, get, remove with collision handling <span class="lc">LC #706 · Easy</span></li>
+      <li>Contains Duplicate II — sliding window hash set for k-distance <span class="lc">LC #219 · Medium</span></li>
+      <li>Happy Number — detect cycle in sequence using hash set <span class="lc">LC #202 · Easy</span></li>
+      <li>Intersection of Two Arrays — hash set intersection <span class="lc">LC #349 · Easy</span></li>
+      <li>First Unique Character in a String — frequency hash + single scan <span class="lc">LC #387 · Easy</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Maps and Sets: Syntax, Usage, Time Complexities</h3>
+  <ul>
+    <li>ordered map O(log n) vs unordered_map O(1) avg; know when to pick each</li>
+    <li>Frequency maps, counting, prefix-count with maps</li>
+    <li>Multiset / counter for frequency management</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Subarray Sum Equals K — prefix sum + frequency hash map; O(n) <span class="lc">LC #560 · Medium</span></li>
+      <li>Longest Substring Without Repeating Characters — sliding window + hash set <span class="lc">LC #3 · Medium</span></li>
+      <li>Find All Anagrams in a String — sliding window frequency map <span class="lc">LC #438 · Medium</span></li>
+      <li>Continuous Subarray Sum — prefix mod hash map for multiples of k <span class="lc">LC #523 · Medium</span></li>
+      <li>Minimum Window Substring — two-pointer + character frequency map <span class="lc">LC #76 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Strings: ASCII Representation, Rolling Hash, Rabin-Karp</h3>
+  <ul>
+    <li>ASCII table, char ↔ int conversions; string immutability in Java/Python</li>
+    <li>Rolling hash: remove old char, add new char in O(1)</li>
+    <li>Rabin-Karp string search: hash the pattern; slide over text</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Implement strStr() (Needle in Haystack) — KMP or Rabin-Karp <span class="lc">LC #28 · Easy</span></li>
+      <li>Repeated String Match — how many repeats until needle fits? <span class="lc">LC #686 · Medium</span></li>
+      <li>Longest Duplicate Substring — binary search length + Rabin-Karp <span class="lc">LC #1044 · Hard</span></li>
+      <li>Detect Capital — validate uppercase usage pattern <span class="lc">LC #520 · Easy</span></li>
+      <li>Valid Anagram — sort or frequency array comparison <span class="lc">LC #242 · Easy</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Substring Matching: KMP, Z-Algorithm &amp; Classic String Problems</h3>
+  <ul>
+    <li>KMP failure function — avoid recomputing matched prefix; O(n+m)</li>
+    <li>Z-array: for each index, length of longest substring matching a prefix</li>
+    <li>Classic problems: anagrams, palindromes, longest unique substring</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Longest Palindromic Substring — expand around centre or Manacher's <span class="lc">LC #5 · Medium</span></li>
+      <li>Palindromic Substrings — count all palindromic substrings efficiently <span class="lc">LC #647 · Medium</span></li>
+      <li>Longest Repeating Character Replacement — sliding window + frequency <span class="lc">LC #424 · Medium</span></li>
+      <li>Shortest Palindrome — KMP on reversed string prefix <span class="lc">LC #214 · Hard</span></li>
+      <li>String to Integer (atoi) — careful parsing with overflow detection <span class="lc">LC #8 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Plagiarism detector using rolling hash + KMP pattern matcher</span>
+  </div>
+</div>
+
+<!-- WEEK 6 -->
+<h3>Week 6: Arrays, Mixed-Bag &amp; Prime Numbers</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Generating Subarrays, Subsets vs Subsequences, Sliding Window</h3>
+  <ul>
+    <li>O(n²) enumeration of all subarrays; when sliding window collapses to O(n)</li>
+    <li>Subsets: 2ⁿ unordered; Subsequences: ordered, 2ⁿ; Subarrays: contiguous</li>
+    <li>Variable-width sliding window: expand right, shrink left on violation</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Maximum Average Subarray I — fixed-size sliding window <span class="lc">LC #643 · Easy</span></li>
+      <li>Fruit Into Baskets — max subarray with at most 2 distinct fruits <span class="lc">LC #904 · Medium</span></li>
+      <li>Permutation in String — fixed window anagram check <span class="lc">LC #567 · Medium</span></li>
+      <li>Longest Subarray of 1's After Deleting One Element — variable window <span class="lc">LC #1493 · Medium</span></li>
+      <li>Minimum Size Subarray Sum — smallest subarray with sum ≥ target <span class="lc">LC #209 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Prefix-Sum: Precomputation &amp; Index Marking</h3>
+  <ul>
+    <li>1D prefix sum for O(1) range sum queries; 2D prefix sum for matrix regions</li>
+    <li>Difference array: O(1) range updates + O(n) reconstruction</li>
+    <li>Index marking trick: mark presence at index then scan for counts</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Range Sum Query — Immutable — precompute prefix array for O(1) query <span class="lc">LC #303 · Easy</span></li>
+      <li>Product of Array Except Self — prefix product × suffix product; no division <span class="lc">LC #238 · Medium</span></li>
+      <li>Find Pivot Index — prefix sum equals suffix sum <span class="lc">LC #724 · Easy</span></li>
+      <li>Number of Ways to Split Array — prefix sum of halves <span class="lc">LC #2270 · Medium</span></li>
+      <li>Range Sum Query 2D — Immutable — 2D prefix sum matrix <span class="lc">LC #304 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Mixed-Bag: Arrays &amp; Matrices, Space Optimisation, Bit-Manipulation</h3>
+  <ul>
+    <li>In-place matrix operations: rotate, transpose, spiral traversal</li>
+    <li>Space optimisation: reuse input array, rolling array in DP</li>
+    <li>Mix of bit tricks inside array problems</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Spiral Matrix — simulate layer-by-layer boundary traversal <span class="lc">LC #54 · Medium</span></li>
+      <li>Rotate Image — transpose then reverse rows; in-place O(1) space <span class="lc">LC #48 · Medium</span></li>
+      <li>Set Matrix Zeroes — mark zeros in-place without extra O(mn) space <span class="lc">LC #73 · Medium</span></li>
+      <li>Game of Life — in-place state encoding using bit flags <span class="lc">LC #289 · Medium</span></li>
+      <li>Find All Duplicates in Array — sign-marking in-place O(n) O(1) <span class="lc">LC #442 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Prime Numbers: Sieve of Eratosthenes &amp; Segmented Sieve</h3>
+  <ul>
+    <li>Sieve of Eratosthenes: mark composites in O(n log log n)</li>
+    <li>Segmented Sieve for large ranges [L, R] without O(R) memory</li>
+    <li>Smallest prime factor (SPF) table for factorisation in O(log n)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Count Primes — Sieve of Eratosthenes; count primes below n <span class="lc">LC #204 · Medium</span></li>
+      <li>Ugly Number II — heap / DP to generate n-th ugly number <span class="lc">LC #264 · Medium</span></li>
+      <li>Prime Arrangements — count primes and non-primes; modular permutations <span class="lc">LC #1175 · Easy</span></li>
+      <li>Four Divisors — find SPF for efficient divisor counting <span class="lc">LC #1390 · Medium</span></li>
+      <li>Segmented Sieve — find all primes in range [L, R]; R up to 10¹² <span class="lc">SPOJ PRIME1</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Game Theory (Sprague-Grundy) &amp; Meet in the Middle</h3>
+  <ul>
+    <li>Nim game — XOR of pile sizes determines winner</li>
+    <li>Sprague-Grundy theorem: every impartial game reduces to Nim</li>
+    <li>Meet in the Middle: split problem into two halves; O(2^(n/2)) instead of O(2ⁿ)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Nim Game — basic XOR; determine first-player win/loss <span class="lc">LC #292 · Easy</span></li>
+      <li>Stone Game — DP or math parity argument for optimal play <span class="lc">LC #877 · Medium</span></li>
+      <li>Predict the Winner — minimax / DP for two-player optimal strategy <span class="lc">LC #486 · Medium</span></li>
+      <li>Partition Array Into Two Arrays to Minimize Sum Difference — meet in middle <span class="lc">LC #2035 · Hard</span></li>
+      <li>4-Sum with Meet in Middle — two halves, sort and binary search <span class="lc">CSES Subset Sum</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Weekend:</strong> Module II revision contest — 8 problems, 90 minutes timed</span>
+  </div>
+</div>
+
+<!-- ─── MODULE III ─── -->
+<div class="week-heading">Module III — Stacks, Queues, Linked Lists, Trees, Heaps &amp; Tries (Weeks 7–10)</div>
+
+<h3>Week 7: Stacks, Queues &amp; Amortized Analysis</h3>
+
+<div class="day-block">
+  <h3>Day 1 &amp; 2 — Stacks, Queues: Array Representations, Multiple Stacks, Circular Queue</h3>
+  <ul>
+    <li>Stack: LIFO — push, pop, peek all O(1); implement with array and linked list</li>
+    <li>Queue: FIFO — enqueue, dequeue; circular queue to reuse space</li>
+    <li>Two-stack queue trick; deque for double-ended operations</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Valid Parentheses — stack to match opening/closing brackets <span class="lc">LC #20 · Easy</span></li>
+      <li>Min Stack — O(1) getMin using auxiliary stack <span class="lc">LC #155 · Medium</span></li>
+      <li>Implement Queue Using Stacks — amortized O(1) dequeue <span class="lc">LC #232 · Easy</span></li>
+      <li>Design Circular Queue — array-based circular buffer with head/tail <span class="lc">LC #622 · Medium</span></li>
+      <li>Implement Stack Using Queues — two-queue stack simulation <span class="lc">LC #225 · Easy</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Amortized Analysis &amp; Dynamic Arrays</h3>
+  <ul>
+    <li>Aggregate, accounting, potential methods for amortized cost</li>
+    <li>Dynamic array doubling: O(1) amortized push despite O(n) resize</li>
+    <li>Stack with increment operation: lazy increment</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Design HashMap — resize + rehash; analyse amortized cost <span class="lc">LC #706 · Easy</span></li>
+      <li>Moving Average from Data Stream — fixed window queue; O(1) per update <span class="lc">LC #346 · Easy</span></li>
+      <li>Design a Stack With Increment Operation — lazy increment in O(1) <span class="lc">LC #1381 · Medium</span></li>
+      <li>Maximum Frequency Stack — freq-based push/pop with O(1) popMax <span class="lc">LC #895 · Hard</span></li>
+      <li>LRU Cache — doubly linked list + hash map; O(1) get and put <span class="lc">LC #146 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Monotonic Stack: Next Greater, Largest Rectangle, Rain Water</h3>
+  <ul>
+    <li>Monotone increasing / decreasing stacks for O(n) span-style problems</li>
+    <li>Next greater / smaller element for each index; stock span problem</li>
+    <li>Largest rectangle: maintain increasing stack of heights</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Daily Temperatures — next warmer day using monotonic stack <span class="lc">LC #739 · Medium</span></li>
+      <li>Largest Rectangle in Histogram — monotonic stack; O(n) <span class="lc">LC #84 · Hard</span></li>
+      <li>Maximal Rectangle — extend histogram approach to 2D matrix <span class="lc">LC #85 · Hard</span></li>
+      <li>Next Greater Element II — circular array; monotonic stack with modulo <span class="lc">LC #503 · Medium</span></li>
+      <li>Sum of Subarray Minimums — monotonic stack contribution technique <span class="lc">LC #907 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Expression evaluator — infix → postfix → result using two stacks</span>
+  </div>
+</div>
+
+<!-- WEEK 8 -->
+<h3>Week 8: Linked Lists &amp; LRU Cache</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Basics: Insert, Search, Delete, Reverse — Singly &amp; Doubly</h3>
+  <ul>
+    <li>Pointer manipulation: always draw the diagram before writing code</li>
+    <li>Reverse a linked list iteratively and recursively</li>
+    <li>Detect and find start of palindrome in a linked list</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Reverse Linked List — iterative and recursive; both approaches <span class="lc">LC #206 · Easy</span></li>
+      <li>Palindrome Linked List — reverse second half; compare <span class="lc">LC #234 · Easy</span></li>
+      <li>Remove Duplicates from Sorted List — single-pass pointer skip <span class="lc">LC #83 · Easy</span></li>
+      <li>Swap Nodes in Pairs — swap every two adjacent nodes <span class="lc">LC #24 · Medium</span></li>
+      <li>Reverse Nodes in k-Group — reverse every k nodes in place <span class="lc">LC #25 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Sorting on Linked Lists &amp; Tortoise &amp; Hare Algorithm</h3>
+  <ul>
+    <li>Merge sort on linked list: split at middle, sort halves, merge</li>
+    <li>Floyd's cycle detection: slow/fast pointer; they meet inside cycle</li>
+    <li>Finding middle node in O(n) with one pass using slow/fast</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Sort List — merge sort on linked list; O(n log n) O(log n) space <span class="lc">LC #148 · Medium</span></li>
+      <li>Middle of the Linked List — slow/fast pointer finds middle <span class="lc">LC #876 · Easy</span></li>
+      <li>Linked List Cycle — Floyd's; O(1) space cycle detection <span class="lc">LC #141 · Easy</span></li>
+      <li>Find the Duplicate Number — array as LL; Floyd's cycle start = duplicate <span class="lc">LC #287 · Medium</span></li>
+      <li>Reorder List — find middle, reverse second half, merge alternately <span class="lc">LC #143 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Advanced: Intersection, Cycle Start, Clone with Random Pointer</h3>
+  <ul>
+    <li>Intersection of two lists: align lengths or use two-pointer traversal swap</li>
+    <li>Cycle start: after Floyd's meet, reset one pointer to head; both advance one step</li>
+    <li>Clone list with random pointer: hash map or interleave-and-split trick</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Intersection of Two Linked Lists — two-pointer swap trick; O(m+n) <span class="lc">LC #160 · Easy</span></li>
+      <li>Linked List Cycle II — find entry point of cycle <span class="lc">LC #142 · Medium</span></li>
+      <li>Copy List with Random Pointer — interleave original+copy; O(1) space <span class="lc">LC #138 · Medium</span></li>
+      <li>Remove Nth Node From End — single pass: fast advances n steps first <span class="lc">LC #19 · Medium</span></li>
+      <li>Merge K Sorted Lists — min-heap or divide-and-conquer merging <span class="lc">LC #23 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — LRU Cache: Doubly Linked List + Hash Map</h3>
+  <ul>
+    <li>LRU requires O(1) get and O(1) put with eviction of least recently used</li>
+    <li>Doubly linked list maintains order; hash map gives O(1) node access</li>
+    <li>Sentinel head/tail nodes simplify edge cases</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>LRU Cache — implement get/put with O(1) using DLL + map <span class="lc">LC #146 · Medium</span></li>
+      <li>LFU Cache — evict least frequently used; tie-break by LRU order <span class="lc">LC #460 · Hard</span></li>
+      <li>Design Browser History — DLL for back/forward navigation <span class="lc">LC #1472 · Medium</span></li>
+      <li>All O`one Data Structure — O(1) inc/dec/getMax/getMin <span class="lc">LC #432 · Hard</span></li>
+      <li>Design Twitter — feed with recency ordering; heap + user graph <span class="lc">LC #355 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> LRU Cache implementation + linked list visualiser with step-by-step ops</span>
+  </div>
+</div>
+
+<!-- WEEK 9 -->
+<h3>Week 9: Trees &amp; Binary Search Trees</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Tree Basics: Traversals, Height, CBT and FBT</h3>
+  <ul>
+    <li>Pre/In/Post/Level-order traversal — recursive and iterative</li>
+    <li>Height vs depth; CBT (fill level-by-level), FBT (every node 0 or 2 children)</li>
+    <li>Count nodes, check balance, find diameter</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Binary Tree Level Order Traversal — BFS with queue; return level lists <span class="lc">LC #102 · Medium</span></li>
+      <li>Maximum Depth of Binary Tree — DFS height; O(n) <span class="lc">LC #104 · Easy</span></li>
+      <li>Symmetric Tree — recursive mirror check or iterative queue <span class="lc">LC #101 · Easy</span></li>
+      <li>Diameter of Binary Tree — max(leftH + rightH) at each node <span class="lc">LC #543 · Easy</span></li>
+      <li>Count Complete Tree Nodes — O(log²n) using CBT binary search <span class="lc">LC #222 · Easy</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Binary Search Trees: Insert, Search, Delete &amp; BST Problems</h3>
+  <ul>
+    <li>BST invariant: left &lt; root &lt; right at every node</li>
+    <li>Delete: three cases — no child, one child, two children (inorder successor)</li>
+    <li>In-order traversal of BST gives sorted order</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Validate Binary Search Tree — in-order with bounds check <span class="lc">LC #98 · Medium</span></li>
+      <li>Kth Smallest Element in a BST — in-order traversal; k-th element <span class="lc">LC #230 · Medium</span></li>
+      <li>Convert Sorted Array to BST — mid as root; recursively build balanced BST <span class="lc">LC #108 · Easy</span></li>
+      <li>Delete Node in a BST — handle all three deletion cases <span class="lc">LC #450 · Medium</span></li>
+      <li>Lowest Common Ancestor of BST — navigate using BST property <span class="lc">LC #235 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Advanced Trees: Views, K-Distance, Max Sum Path</h3>
+  <ul>
+    <li>Left/Right/Top/Bottom views — BFS with level tracking</li>
+    <li>Nodes at K distance from target — DFS with parent backtracking</li>
+    <li>Maximum path sum: path doesn't have to go through root</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Binary Tree Right Side View — BFS; take last node of each level <span class="lc">LC #199 · Medium</span></li>
+      <li>Binary Tree Maximum Path Sum — max gain at each node; global max <span class="lc">LC #124 · Hard</span></li>
+      <li>All Nodes Distance K in Binary Tree — convert tree to graph; BFS from target <span class="lc">LC #863 · Medium</span></li>
+      <li>Path Sum II — find all root-to-leaf paths with target sum <span class="lc">LC #113 · Medium</span></li>
+      <li>Lowest Common Ancestor of Binary Tree — general LCA; DFS <span class="lc">LC #236 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Iterative Tree Traversals &amp; Morris Traversal</h3>
+  <ul>
+    <li>Iterative pre/in/post-order using explicit stack — no recursion stack risk</li>
+    <li>Morris traversal: O(1) space in-order using threaded binary tree</li>
+    <li>Zigzag level order, vertical order traversal</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Binary Tree Zigzag Level Order — BFS with direction flag <span class="lc">LC #103 · Medium</span></li>
+      <li>Flatten Binary Tree to Linked List — iterative pre-order threading <span class="lc">LC #114 · Medium</span></li>
+      <li>Recover Binary Search Tree — find two swapped nodes; Morris inorder <span class="lc">LC #99 · Medium</span></li>
+      <li>Binary Tree Vertical Order Traversal — column-indexed BFS <span class="lc">LC #314 · Medium</span></li>
+      <li>Serialize and Deserialize Binary Tree — BFS encoding; decode with queue <span class="lc">LC #297 · Hard</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Interactive BST visualiser — insert, delete, search with traversal animations</span>
+  </div>
+</div>
+
+<!-- WEEK 10 -->
+<h3>Week 10: Heaps &amp; Tries</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Priority Queues: Min/Max Heap, Heapify, Heap Sort</h3>
+  <ul>
+    <li>Complete binary tree stored as array: parent at i, children at 2i+1, 2i+2</li>
+    <li>Heapify up (insert) and heapify down (extract); O(log n) each</li>
+    <li>Build heap in O(n) using bottom-up heapify</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Kth Largest Element in Array — min-heap of size k; O(n log k) <span class="lc">LC #215 · Medium</span></li>
+      <li>Top K Frequent Elements — max-heap or bucket sort; O(n log k) <span class="lc">LC #347 · Medium</span></li>
+      <li>K Closest Points to Origin — min-heap by Euclidean distance <span class="lc">LC #973 · Medium</span></li>
+      <li>Last Stone Weight — max-heap simulation of stone smashing <span class="lc">LC #1046 · Easy</span></li>
+      <li>Find Median from Data Stream — two heaps: max-heap for lower half, min for upper <span class="lc">LC #295 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Heap Applications: Median, External Sort, K-way Merge</h3>
+  <ul>
+    <li>Sliding window median: two heaps with lazy deletion</li>
+    <li>External sort: divide into sorted chunks, merge with min-heap</li>
+    <li>Task scheduling: greedy with max-heap for frequency</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Merge K Sorted Lists — min-heap of (val, list_index); O(n log k) <span class="lc">LC #23 · Hard</span></li>
+      <li>Task Scheduler — max-heap frequency + cooldown calculation <span class="lc">LC #621 · Medium</span></li>
+      <li>Reorganize String — greedy: always place the most frequent remaining char <span class="lc">LC #767 · Medium</span></li>
+      <li>Sliding Window Median — two heaps + lazy deletion for O(n log k) <span class="lc">LC #480 · Hard</span></li>
+      <li>Ugly Number II — three min-heaps multiplied by 2, 3, 5 <span class="lc">LC #264 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Trie DS: Dictionary &amp; Prefix Matching</h3>
+  <ul>
+    <li>Trie node: array of 26 children + isEnd flag</li>
+    <li>Insert O(L), Search O(L), Prefix-check O(L); L = word length</li>
+    <li>Applications: autocomplete, spell-checker, word break</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Implement Trie (Prefix Tree) — insert, search, startsWith from scratch <span class="lc">LC #208 · Medium</span></li>
+      <li>Search Suggestions System — trie + DFS for top-3 suggestions per prefix <span class="lc">LC #1268 · Medium</span></li>
+      <li>Replace Words — trie to replace words with shortest root <span class="lc">LC #648 · Medium</span></li>
+      <li>Design Add and Search Words Data Structure — trie with '.' wildcard DFS <span class="lc">LC #211 · Medium</span></li>
+      <li>Word Search II — trie + DFS backtracking on 2D board <span class="lc">LC #212 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Bit-Manipulation with Trie: Maximum XOR</h3>
+  <ul>
+    <li>Binary Trie (bit trie): each edge is 0 or 1; depth = 31 or 63</li>
+    <li>For max XOR: insert all numbers; for each, greedily go opposite bit</li>
+    <li>Linear XOR basis for subset XOR problems</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Maximum XOR of Two Numbers in an Array — bit trie; O(n × 32) <span class="lc">LC #421 · Medium</span></li>
+      <li>Maximum XOR With an Element From Array — offline queries + trie <span class="lc">LC #1707 · Hard</span></li>
+      <li>Map Sum Pairs — trie with accumulated sum at prefix nodes <span class="lc">LC #677 · Medium</span></li>
+      <li>Count Pairs With XOR in a Range — bit trie counting <span class="lc">LC #1803 · Hard</span></li>
+      <li>Maximum XOR Subarray — prefix XOR + linear basis <span class="lc">CSES / CF Classic</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Autocomplete search bar using Trie + task scheduler using Min-Heap</span>
+    <span class="tag"><strong>Weekend:</strong> Module III revision — implement all 5 structures from scratch, no reference</span>
+  </div>
+</div>
+
+<!-- ─── MODULE IV ─── -->
+<div class="week-heading">Module IV — Dynamic Programming &amp; Graph Theory (Weeks 11–14)</div>
+
+<h3>Week 11: DP Fundamentals &amp; Classic Problems</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Basics of DP: Overlapping Subproblems, Memoization vs Tabulation</h3>
+  <ul>
+    <li>Identify DP: optimal substructure + overlapping subproblems</li>
+    <li>Top-down (memoization) vs bottom-up (tabulation); space optimisation</li>
+    <li>State design: what uniquely defines a subproblem</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Climbing Stairs — dp[i] = dp[i-1] + dp[i-2]; three implementations <span class="lc">LC #70 · Easy</span></li>
+      <li>Min Cost Climbing Stairs — add minimum of prev two costs <span class="lc">LC #746 · Easy</span></li>
+      <li>House Robber — dp[i] = max(dp[i-1], dp[i-2] + nums[i]) <span class="lc">LC #198 · Medium</span></li>
+      <li>Tribonacci Number — extend Fibonacci to three predecessors <span class="lc">LC #1137 · Easy</span></li>
+      <li>N-th Tribonacci Number (Rolling Array) — O(1) space DP <span class="lc">LC #1137 variant</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Applications of Fibonacci: Decode Ways, Jump Game</h3>
+  <ul>
+    <li>Recognize Fibonacci-like recurrence in disguise</li>
+    <li>Decode ways: count valid decodings of a digit string</li>
+    <li>Jump game: greedy or DP to determine reachability</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Decode Ways — dp[i] depends on 1-digit and 2-digit suffix <span class="lc">LC #91 · Medium</span></li>
+      <li>Jump Game — greedy max reach; O(n) <span class="lc">LC #55 · Medium</span></li>
+      <li>Jump Game II — minimum jumps; greedy BFS-like expansion <span class="lc">LC #45 · Medium</span></li>
+      <li>Number of Ways to Reach a Position After Exactly k Steps — DP <span class="lc">LC #2400 · Medium</span></li>
+      <li>Unique Paths — dp[i][j] = dp[i-1][j] + dp[i][j-1]; nCr formula <span class="lc">LC #62 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Subarrays &amp; Subsequences: Kadane's, Maximum Product, Non-Adjacent</h3>
+  <ul>
+    <li>Kadane's: max subarray sum O(n); reset when running sum goes negative</li>
+    <li>Maximum product subarray: track both max and min (for negatives)</li>
+    <li>Non-adjacent subsequence: dp[i] = max(dp[i-1], dp[i-2] + a[i])</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Maximum Subarray — Kadane's algorithm; also divide-and-conquer approach <span class="lc">LC #53 · Medium</span></li>
+      <li>Maximum Product Subarray — track prefix and suffix products <span class="lc">LC #152 · Medium</span></li>
+      <li>House Robber II — circular array; solve linear twice (exclude first/last) <span class="lc">LC #213 · Medium</span></li>
+      <li>Best Time to Buy and Sell Stock III — at most 2 transactions; DP states <span class="lc">LC #123 · Hard</span></li>
+      <li>Maximum Sum Circular Subarray — Kadane's + total-sum trick <span class="lc">LC #918 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Longest Increasing Subsequence (LIS): O(n²) and O(n log n)</h3>
+  <ul>
+    <li>O(n²) DP: dp[i] = max dp[j]+1 for all j &lt; i where a[j] &lt; a[i]</li>
+    <li>O(n log n): patience sorting + binary search (tails array)</li>
+    <li>Reconstruct the actual LIS sequence by backtracking</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Longest Increasing Subsequence — both O(n²) and O(n log n) solutions <span class="lc">LC #300 · Medium</span></li>
+      <li>Number of Longest Increasing Subsequences — count with DP <span class="lc">LC #673 · Medium</span></li>
+      <li>Russian Doll Envelopes — 2D LIS; sort by width, LIS on height <span class="lc">LC #354 · Hard</span></li>
+      <li>Increasing Triplet Subsequence — O(n) O(1) space LIS of length 3 <span class="lc">LC #334 · Medium</span></li>
+      <li>Longest Chain of Pairs — sort by second; greedy LIS on pairs <span class="lc">LC #646 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Miscellaneous DP: Coin Change, Word Break, Decode Variations</h3>
+  <ul>
+    <li>Unbounded knapsack disguised as coin change</li>
+    <li>Word break: can string be segmented into dictionary words</li>
+    <li>Recognise the DP pattern from problem keywords</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Coin Change — minimum coins for amount; unbounded knapsack <span class="lc">LC #322 · Medium</span></li>
+      <li>Coin Change II — count combinations; O(amount × coins) <span class="lc">LC #518 · Medium</span></li>
+      <li>Word Break — dp[i]: can s[0..i] be segmented using dictionary <span class="lc">LC #139 · Medium</span></li>
+      <li>Perfect Squares — minimum squares summing to n; BFS or DP <span class="lc">LC #279 · Medium</span></li>
+      <li>Integer Break — split n to maximise product; DP or greedy with 3s <span class="lc">LC #343 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> DP visualiser showing tabulation table fill order for LIS and coin change</span>
+  </div>
+</div>
+
+<!-- WEEK 12 -->
+<h3>Week 12: Knapsack &amp; Matrix DP</h3>
+
+<div class="day-block">
+  <h3>Day 1 — The Knapsack Problem: 0/1 Knapsack, Computing nCr, Fractional</h3>
+  <ul>
+    <li>0/1 Knapsack: dp[i][w] = max(skip item i, take item i if weight fits)</li>
+    <li>Optimise to 1D rolling array; O(W) space</li>
+    <li>Fractional Knapsack: greedy by value/weight ratio; O(n log n)</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>0/1 Knapsack — classic DP table; then space-optimised 1D <span class="lc">GFG Classic</span></li>
+      <li>Partition Equal Subset Sum — knapsack: can we pick subset summing to total/2 <span class="lc">LC #416 · Medium</span></li>
+      <li>Target Sum — count subsets with given sum difference using knapsack <span class="lc">LC #494 · Medium</span></li>
+      <li>Last Stone Weight II — variant of partition equal subset <span class="lc">LC #1049 · Medium</span></li>
+      <li>Count of Subset Sum — count number of subsets with given sum <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Applications of Knapsack: Unbounded, Rod Cutting, Subset Variants</h3>
+  <ul>
+    <li>Unbounded knapsack: items can be reused — iterate weight inner loop forward</li>
+    <li>Rod cutting: maximise revenue from pieces of length 1…n</li>
+    <li>Minimum subset sum difference: partition into two subsets</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Coin Change (Unbounded Knapsack) — min coins; inner loop forward <span class="lc">LC #322 · Medium</span></li>
+      <li>Rod Cutting — max revenue from cuts; O(n²) unbounded knapsack <span class="lc">GFG Classic</span></li>
+      <li>Minimum Subset Sum Difference — minimise |S1-S2| via knapsack <span class="lc">GFG Classic</span></li>
+      <li>Number of 0-1 Knapsack solutions — count configurations meeting exactly W <span class="lc">GFG Classic</span></li>
+      <li>Ones and Zeroes — 2D knapsack: constraints on 0s and 1s count <span class="lc">LC #474 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Matrix DP: Number of Ways, Minimum Path, Submatrix Sum</h3>
+  <ul>
+    <li>Grid DP: dp[i][j] from dp[i-1][j] and dp[i][j-1]</li>
+    <li>Obstacle grids; path counting with modular arithmetic</li>
+    <li>Minimum path sum: top-left to bottom-right</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Unique Paths II — grid with obstacles; set blocked cells to 0 <span class="lc">LC #63 · Medium</span></li>
+      <li>Minimum Path Sum — dp[i][j] = grid[i][j] + min(up, left) <span class="lc">LC #64 · Medium</span></li>
+      <li>Triangle — minimum path sum top-to-bottom; bottom-up O(n) space <span class="lc">LC #120 · Medium</span></li>
+      <li>Maximal Square — dp[i][j] = min(left, up, diag) + 1 for 1-cells <span class="lc">LC #221 · Medium</span></li>
+      <li>Dungeon Game — reverse DP from bottom-right; minimum health <span class="lc">LC #174 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Matrix Chain Multiplication &amp; Interval DP, Optimal Strategy Game</h3>
+  <ul>
+    <li>Interval DP: dp[i][j] over all sub-intervals; O(n³)</li>
+    <li>MCM: dp[i][j] = min cost of multiplying matrices i to j</li>
+    <li>Optimal game strategy: turn-based; max score for current player</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Burst Balloons — interval DP; last balloon to burst determines cost <span class="lc">LC #312 · Hard</span></li>
+      <li>Palindrome Partitioning II — minimum cuts for all-palindrome partition <span class="lc">LC #132 · Hard</span></li>
+      <li>Strange Printer — interval DP on printing ranges <span class="lc">LC #664 · Hard</span></li>
+      <li>Optimal Strategy for a Game — pick from ends; maximize coins <span class="lc">GFG Classic</span></li>
+      <li>Matrix Chain Multiplication — classic interval DP; parenthesisation <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Resource allocation optimiser (Knapsack) + shortest grid path visualiser</span>
+  </div>
+</div>
+
+<!-- WEEK 13 -->
+<h3>Week 13: Graph Theory — Fundamentals</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Introduction: Representations, Types, Graph Properties</h3>
+  <ul>
+    <li>Adjacency matrix O(V²) space vs adjacency list O(V+E) space</li>
+    <li>Directed, undirected, weighted, unweighted, cyclic, acyclic, bipartite</li>
+    <li>Degree, in-degree, out-degree; connected vs strongly connected</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Find if Path Exists in Graph — BFS/DFS or Union-Find <span class="lc">LC #1971 · Easy</span></li>
+      <li>Number of Provinces — count connected components via DFS <span class="lc">LC #547 · Medium</span></li>
+      <li>Clone Graph — DFS with hash map to clone adjacency list <span class="lc">LC #133 · Medium</span></li>
+      <li>All Paths From Source to Target — DFS enumerate all paths in DAG <span class="lc">LC #797 · Medium</span></li>
+      <li>Find the Town Judge — in-degree = n-1, out-degree = 0 <span class="lc">LC #997 · Easy</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — BFS &amp; DFS: Traversal, Shortest Path (Unweighted), Flood Fill</h3>
+  <ul>
+    <li>BFS: level-by-level; shortest path in unweighted graphs</li>
+    <li>DFS: backtracking structure; find connected regions</li>
+    <li>Multi-source BFS: start from all sources simultaneously</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Number of Islands — DFS/BFS mark connected 1-cells as visited <span class="lc">LC #200 · Medium</span></li>
+      <li>Rotting Oranges — multi-source BFS from all rotten oranges; count time <span class="lc">LC #994 · Medium</span></li>
+      <li>Walls and Gates — multi-source BFS from all gates; fill distances <span class="lc">LC #286 · Medium</span></li>
+      <li>Pacific Atlantic Water Flow — reverse BFS from both oceans; find intersection <span class="lc">LC #417 · Medium</span></li>
+      <li>Shortest Path in Binary Matrix — BFS; 8-directional movement <span class="lc">LC #1091 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Cycle Detection: Undirected (Union-Find/DFS) &amp; Directed (DFS + Colour)</h3>
+  <ul>
+    <li>Undirected: DFS with parent tracking; or Union-Find — same component ⟹ cycle</li>
+    <li>Directed: DFS with three colours (white/grey/black); back-edge ⟹ cycle</li>
+    <li>Cycle detection as prerequisite for topological sort</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Course Schedule — detect cycle in directed graph; return false if cycle <span class="lc">LC #207 · Medium</span></li>
+      <li>Redundant Connection — first edge that creates a cycle using Union-Find <span class="lc">LC #684 · Medium</span></li>
+      <li>Detect Cycle in Undirected Graph — DFS with parent or Union-Find <span class="lc">GFG Classic</span></li>
+      <li>Detect Cycle in Directed Graph — DFS with rec-stack array <span class="lc">GFG Classic</span></li>
+      <li>Graph Valid Tree — n nodes, n-1 edges, connected, no cycle <span class="lc">LC #261 · Medium</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Topological Sort: Kahn's Algorithm (BFS) &amp; DFS Approach</h3>
+  <ul>
+    <li>Kahn's: repeatedly remove zero in-degree nodes; if all removed → no cycle</li>
+    <li>DFS: push to stack on exit; reverse is topo order</li>
+    <li>Applications: course scheduling, build systems, dependency resolution</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Course Schedule II — return topological ordering of courses <span class="lc">LC #210 · Medium</span></li>
+      <li>Alien Dictionary — derive character order from sorted word list; topo sort <span class="lc">LC #269 · Hard</span></li>
+      <li>Longest Path in DAG — topo sort + DP on DAG <span class="lc">GFG Classic</span></li>
+      <li>Minimum Height Trees — iteratively remove leaves; last 1-2 nodes are roots <span class="lc">LC #310 · Medium</span></li>
+      <li>Find Order of Characters from Alien Dict — topo sort with DFS <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Bipartite Check, Connected Components &amp; Union-Find</h3>
+  <ul>
+    <li>Bipartite: 2-colorable ↔ no odd-length cycles; check with BFS/DFS</li>
+    <li>Union-Find (DSU): union by rank + path compression → O(α(n)) ≈ O(1)</li>
+    <li>Connected components: number of trees in the graph forest</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Is Graph Bipartite? — BFS 2-colouring; check for conflict <span class="lc">LC #785 · Medium</span></li>
+      <li>Possible Bipartition — split people into two groups (dislikes = edges) <span class="lc">LC #886 · Medium</span></li>
+      <li>Accounts Merge — Union-Find to merge accounts with shared email <span class="lc">LC #721 · Medium</span></li>
+      <li>Number of Connected Components in Undirected Graph — Union-Find or DFS <span class="lc">LC #323 · Medium</span></li>
+      <li>Satisfiability of Equality Equations — Union-Find; process == then != <span class="lc">LC #990 · Medium</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Social network analyser — BFS shortest path + bipartite check + components</span>
+  </div>
+</div>
+
+<!-- WEEK 14 -->
+<h3>Week 14: Important Graph Algorithms &amp; Capstone</h3>
+
+<div class="day-block">
+  <h3>Day 1 — Dijkstra's Algorithm: Single-Source Shortest Path</h3>
+  <ul>
+    <li>Min-heap priority queue; relax edges greedily; O((V+E) log V)</li>
+    <li>Fails with negative edges — use Bellman-Ford instead</li>
+    <li>Applications: GPS routing, network latency minimisation</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Network Delay Time — Dijkstra from source; max dist to all nodes <span class="lc">LC #743 · Medium</span></li>
+      <li>Path With Minimum Effort — Dijkstra with max-absolute-diff as cost <span class="lc">LC #1631 · Medium</span></li>
+      <li>Swim in Rising Water — Dijkstra / binary search + BFS <span class="lc">LC #778 · Hard</span></li>
+      <li>The Maze II — Dijkstra on grid with ball rolling until hitting wall <span class="lc">LC #505 · Medium</span></li>
+      <li>Shortest Path in a Grid with Obstacles Elimination — BFS with state (x,y,k) <span class="lc">LC #1293 · Hard</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 2 — Kruskal's Algorithm: Minimum Spanning Tree with Union-Find</h3>
+  <ul>
+    <li>Sort edges by weight; greedily add edge if it doesn't form a cycle</li>
+    <li>Union-Find for O(E log E) total; also Prim's with min-heap O(E log V)</li>
+    <li>Applications: network design, clustering</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Min Cost to Connect All Points — Kruskal / Prim on complete graph <span class="lc">LC #1584 · Medium</span></li>
+      <li>Connecting Cities With Minimum Cost — Kruskal's MST <span class="lc">LC #1135 · Medium</span></li>
+      <li>Number of Operations to Make Network Connected — Union-Find; count components <span class="lc">LC #1319 · Medium</span></li>
+      <li>Optimize Water Distribution in a Village — add virtual node; Kruskal <span class="lc">LC #1168 · Hard</span></li>
+      <li>Minimum Spanning Tree (Kruskal) — implement from scratch with DSU <span class="lc">CSES / GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 3 — Bellman-Ford, Floyd-Warshall: Negative Weights, All-Pairs</h3>
+  <ul>
+    <li>Bellman-Ford: relax all edges V-1 times; detect negative cycles on V-th pass</li>
+    <li>Floyd-Warshall: dp[k][i][j] = min path through intermediate k; O(V³)</li>
+    <li>SPFA (Bellman-Ford with queue): faster in practice</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Cheapest Flights Within K Stops — Bellman-Ford with K+1 iterations <span class="lc">LC #787 · Medium</span></li>
+      <li>Find the City With Smallest Number of Reachable Neighbours — Floyd-Warshall <span class="lc">LC #1334 · Medium</span></li>
+      <li>Path with Maximum Probability — Bellman-Ford with max-probability edge <span class="lc">LC #1514 · Medium</span></li>
+      <li>Evaluate Division — graph + BFS / Floyd-Warshall for ratio queries <span class="lc">LC #399 · Medium</span></li>
+      <li>Negative Cycle Detection — extra Bellman-Ford pass; flag reachable nodes <span class="lc">CSES Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 4 — Bridges, Articulation Points &amp; Tarjan's SCC</h3>
+  <ul>
+    <li>Bridge: edge whose removal disconnects graph; Tarjan's DFS with low[] array</li>
+    <li>Articulation point: vertex whose removal increases components</li>
+    <li>Strongly Connected Components (SCC): Kosaraju's or Tarjan's algorithm</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Famous Problems to Solve</div>
+    <ol>
+      <li>Critical Connections in a Network — Tarjan's bridge finding algorithm <span class="lc">LC #1192 · Hard</span></li>
+      <li>Number of SCCs — Kosaraju's two-pass DFS; count components <span class="lc">CSES / GFG Classic</span></li>
+      <li>Minimum Number of Days to Disconnect Island — articulation point on grid <span class="lc">LC #1568 · Hard</span></li>
+      <li>Safe States — nodes not in cycle = safe; reverse DFS on directed graph <span class="lc">LC #802 · Medium</span></li>
+      <li>Strongly Connected Components (Tarjan's) — single DFS with stack <span class="lc">GFG Classic</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="day-block">
+  <h3>Day 5 — Capstone: Timed Mixed Contest Across All 4 Modules</h3>
+  <ul>
+    <li>3-hour timed session: 6 problems spanning all modules</li>
+    <li>No hints for first 30 minutes per problem; analyse after the contest</li>
+    <li>Upsolve every problem you could not solve during the contest</li>
+  </ul>
+  <div class="problems-box">
+    <div class="prob-label">Capstone Problem Set (solve in order)</div>
+    <ol>
+      <li>Trapping Rain Water — Module I/II: two-pointer or stack <span class="lc">LC #42 · Hard</span></li>
+      <li>Sliding Window Maximum — Module II: deque monotonic window <span class="lc">LC #239 · Hard</span></li>
+      <li>Binary Tree Maximum Path Sum — Module III: DFS gain at each node <span class="lc">LC #124 · Hard</span></li>
+      <li>Burst Balloons — Module IV: interval DP <span class="lc">LC #312 · Hard</span></li>
+      <li>Word Ladder — Module III/IV: BFS on word graph <span class="lc">LC #127 · Hard</span></li>
+      <li>Critical Connections — Module IV: Tarjan's bridge algorithm <span class="lc">LC #1192 · Hard</span></li>
+    </ol>
+  </div>
+  <div class="day-meta">
+    <span class="tag"><strong>Project:</strong> Route planner (Dijkstra) + MST network designer (Kruskal)</span>
+    <span class="tag"><strong>Outcome:</strong> Solve mixed problems across all modules in a timed competitive setting</span>
+  </div>
+</div>
+
+<hr>
+
+<!-- OUTCOMES -->
+<h2>By the End of 14 Weeks: What You'll Have</h2>
+<div class="outcomes-grid">
+  <div class="outcome-card">
+    <h3>Technical Skills</h3>
+    <ul>
+      <li>Full command of time &amp; space complexity</li>
+      <li>All standard sorting &amp; searching algorithms</li>
+      <li>All major data structures — built from scratch</li>
+      <li>Dynamic programming — 1D, 2D, interval patterns</li>
+      <li>Graph algorithms — BFS, DFS, Dijkstra, Kruskal, SCC</li>
+      <li>Bit manipulation &amp; modular arithmetic fluency</li>
+      <li>String matching: KMP, Rabin-Karp, Z-algorithm</li>
+    </ul>
+  </div>
+  <div class="outcome-card">
+    <h3>Problem-Solving Portfolio</h3>
+    <ul>
+      <li>200+ solved problems (LeetCode / CF / GFG / CSES)</li>
+      <li>4 module-end projects (visualisers, tools, engines)</li>
+      <li>1 timed capstone contest with 6 hard problems</li>
+      <li>Personal pattern library and revision notes</li>
+      <li>All code on GitHub with documented READMEs</li>
+    </ul>
+  </div>
+  <div class="outcome-card">
+    <h3>Interview Readiness</h3>
+    <ul>
+      <li>Solve Easy / Medium problems within time limits</li>
+      <li>Recognise problem patterns at a glance</li>
+      <li>Explain reasoning clearly and structurally</li>
+      <li>Optimise brute-force to optimal step-by-step</li>
+      <li>Ready for FAANG / top-tier SDE interviews</li>
+      <li>Positioned to tackle Hard problems consistently</li>
+    </ul>
+  </div>
+</div>
+
+<!-- RESOURCES -->
+<h2>Recommended Resources &amp; Communities</h2>
+<div class="resources-grid">
+  <div class="resource-card">
+    <h3>Video Courses</h3>
+    <ul>
+      <li>Abdul Bari (YouTube) — Best algorithm intuition</li>
+      <li>Striver / take U forward — Structured A–Z DSA sheet</li>
+      <li>MIT OCW 6.006 &amp; 6.046 — Rigorous algorithmic theory</li>
+      <li>NeetCode (YouTube) — LeetCode patterns explained</li>
+    </ul>
+  </div>
+  <div class="resource-card">
+    <h3>Books &amp; Documentation</h3>
+    <ul>
+      <li><em>Introduction to Algorithms</em> (CLRS) — The bible</li>
+      <li><em>Competitive Programmer's Handbook</em> — Free PDF</li>
+      <li>cp-algorithms.com — Reference for every algorithm</li>
+      <li>GeeksforGeeks — Quick implementation references</li>
+    </ul>
+  </div>
+  <div class="resource-card">
+    <h3>Practice Platforms</h3>
+    <ul>
+      <li>LeetCode — Industry interview preparation</li>
+      <li>Codeforces — Competitive programming contests</li>
+      <li>CSES Problem Set — Curated algorithmic problems</li>
+      <li>AtCoder — Well-structured difficulty progression</li>
+    </ul>
+  </div>
+  <div class="resource-card">
+    <h3>Communities</h3>
+    <ul>
+      <li>r/leetcode, r/competitiveprogramming — Reddit</li>
+      <li>Striver's Discord — Active DSA study groups</li>
+      <li>CS StackExchange — Deep algorithmic Q&amp;A</li>
+      <li>Codeforces Blogs — Editorial breakdowns</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TIPS -->
+<h2>Tips for Success</h2>
+<div class="tip"><h3>1. Commit to Consistency</h3><p>3 hours of focused daily practice beats 10 scattered hours. Treat it like a job — same time, same place, every day without exception.</p></div>
+<div class="tip"><h3>2. Code, Don't Copy</h3><p>Reading solutions feels like learning. It is not. Type every implementation yourself — including examples from editorials. Muscle memory is real.</p></div>
+<div class="tip"><h3>3. Think Before You Type</h3><p>Spend at least 15–20 minutes on a problem before opening hints. That discomfort is exactly where learning happens — sit in it.</p></div>
+<div class="tip"><h3>4. Always Analyse Complexity</h3><p>After solving any problem, immediately derive time and space complexity. Make it a reflex — interviewers always ask.</p></div>
+<div class="tip"><h3>5. Build a Pattern Library</h3><p>After every 10 problems, write the patterns you've identified. A mental pattern library is your most valuable interview asset.</p></div>
+<div class="tip"><h3>6. Revise Actively on Weekends</h3><p>Re-attempt hard problems without your previous solution. Spaced repetition is the fastest path to long-term retention.</p></div>
+<div class="tip"><h3>7. Participate in Live Contests</h3><p>Enter at least one Codeforces or LeetCode contest per week from Module II onwards. Time pressure reveals exactly what you still need to work on.</p></div>
+<div class="tip"><h3>8. Teach What You Learn</h3><p>Explain every new concept to a friend or write a short blog post. The gaps in your explanation reveal the gaps in your understanding.</p></div>
+
+<!-- CONCLUSION -->
+<h2>Conclusion</h2>
+<p>Mastering DSA is entirely achievable — not through talent, but through structured, sustained effort. This roadmap gives you a clear module-by-module path, with every day backed by famous, battle-tested problems from real interviews and contests.</p>
+<p>The hardest part is not the material — it is staying consistent when problems feel impossible and progress feels invisible. Every expert was once stuck on a problem they could not crack. The difference is they kept going.</p>
+<p>Start with Module I, Day 1. Follow the plan. Solve every problem. Build every project. By Week 14, you will not just know DSA — you will think in it.</p>
+
+<div class="conclusion-banner">
+  <p style="color:var(--muted);font-size:14px;text-align:center;">The algorithm for success is simple:</p>
+  <div class="tagline">Learn. Implement. Solve. Repeat.</div>
+</div>
+
+</div>
+</body>
+</html>
